@@ -33,8 +33,8 @@ export function useLigas() {
         if (miembrosError) throw miembrosError
 
         const ligasData = miembros
-          ?.map((m) => m.liga)
-          .filter((liga): liga is Liga => liga !== null) || []
+          ?.map((m: { liga: Liga | null }) => m.liga)
+          .filter((liga: Liga | null): liga is Liga => liga !== null) || []
 
         setLigas(ligasData)
       } catch (err) {

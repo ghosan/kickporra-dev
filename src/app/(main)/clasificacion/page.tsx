@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useAuthStore } from "@/store/useAuthStore"
 import { useClasificacion } from "@/hooks/useClasificacion"
@@ -13,7 +13,7 @@ import { Trophy, Medal, Award } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { InfoIcon } from "lucide-react"
 
-export default function ClasificacionPage() {
+function ClasificacionContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { user, isLoading: authLoading, isInitialized, initialize } = useAuthStore()
@@ -176,5 +176,13 @@ export default function ClasificacionPage() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function ClasificacionPage() {
+  return (
+    <Suspense fallback={<Skeleton className="h-96 w-full" />}>
+      <ClasificacionContent />
+    </Suspense>
   )
 }

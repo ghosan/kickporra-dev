@@ -9,6 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 import { EmptyState } from "@/components/shared/EmptyState"
 import { Newspaper } from "lucide-react"
 import Link from "next/link"
+import Image from "next/image"
 import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import type { News } from "@/types"
@@ -92,11 +93,12 @@ export default function NoticiasPage() {
             <Link key={noticia.id} href={`/noticias/${noticia.id}`}>
               <Card className="hover:shadow-lg transition-shadow cursor-pointer h-full flex flex-col">
                 {noticia.imagen_url && (
-                  <div className="w-full h-48 bg-muted overflow-hidden rounded-t-lg">
-                    <img
+                  <div className="w-full h-48 bg-muted overflow-hidden rounded-t-lg relative">
+                    <Image
                       src={noticia.imagen_url}
                       alt={noticia.titulo}
-                      className="w-full h-full object-cover"
+                      fill
+                      className="object-cover"
                     />
                   </div>
                 )}

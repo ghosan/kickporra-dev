@@ -57,7 +57,7 @@ export function NoticiasRecientes({ noticias = [], isLoading = false }: Noticias
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <News className="h-5 w-5" />
+          <Newspaper className="h-5 w-5" />
           Últimas Noticias
         </CardTitle>
       </CardHeader>

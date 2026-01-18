@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useAuthStore } from "@/store/useAuthStore"
 import { useLigas } from "@/hooks/useLigas"
@@ -14,7 +14,7 @@ import { PlusCircle, Users } from "lucide-react"
 import { Alert, AlertDescription } from "@/components/ui/alert"
 import { InfoIcon } from "lucide-react"
 
-export default function MisLigasPage() {
+function MisLigasContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const { user, isLoading: authLoading, isInitialized, initialize } = useAuthStore()
@@ -89,7 +89,7 @@ export default function MisLigasPage() {
 
             let posicion: number | undefined
             if (allMembers) {
-              const index = allMembers.findIndex((m) => m.user_id === user.id)
+              const index = allMembers.findIndex((m: { puntos_en_liga: number; user_id: string }) => m.user_id === user.id)
               posicion = index >= 0 ? index + 1 : undefined
             }
 
@@ -211,5 +211,13 @@ export default function MisLigasPage() {
         codigoPrellenado={codigoJoin || ""}
       />
     </div>
+  )
+}
+
+export default function MisLigasPage() {
+  return (
+    <Suspense fallback={<Skeleton className="h-64 w-full" />}>
+      <MisLigasContent />
+    </Suspense>
   )
 }

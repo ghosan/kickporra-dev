@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { createClient } from "@/lib/supabase/client"
 import { useAuthStore } from "@/store/useAuthStore"
-import type { ClasificacionEntry } from "@/types"
+import type { ClasificacionEntry, LigaMember, Profile } from "@/types"
 
 interface UseClasificacionOptions {
   ligaId?: string
@@ -41,7 +41,7 @@ export function useClasificacion(options: UseClasificacionOptions = {}) {
 
         // Transformar a formato de clasificación
         const clasificacionData: ClasificacionEntry[] =
-          miembros?.map((miembro, index) => ({
+          miembros?.map((miembro: LigaMember & { user: Profile }, index: number) => ({
             posicion: index + 1,
             user_id: miembro.user_id,
             usuario: miembro.user,
